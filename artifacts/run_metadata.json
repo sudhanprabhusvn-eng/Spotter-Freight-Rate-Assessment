@@ -1,0 +1,69 @@
+{
+  "model": "CatBoostRegressor",
+  "target_transform": "log(posted_rate / distance); prediction = exp(prediction) * distance",
+  "feature_names": [
+    "pickup",
+    "delivery",
+    "route",
+    "equipment",
+    "distance",
+    "weight",
+    "pickup_lat",
+    "pickup_lon",
+    "delivery_lat",
+    "delivery_lon",
+    "log_distance",
+    "coord_dlat",
+    "coord_dlon",
+    "haversine",
+    "month",
+    "day_of_week",
+    "day_of_month",
+    "day_of_year",
+    "month_sin",
+    "month_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "categorical_features": [
+    "pickup",
+    "delivery",
+    "route",
+    "equipment"
+  ],
+  "model_parameters": {
+    "iterations": 323,
+    "depth": 8,
+    "learning_rate": 0.05,
+    "loss_function": "RMSE",
+    "l2_leaf_reg": 6,
+    "random_seed": 42,
+    "verbose": false,
+    "allow_writing_files": false,
+    "thread_count": 8
+  },
+  "training_rows": 48000,
+  "validation_prediction_rows": 12000,
+  "december_prediction_rows": 31,
+  "validation_prediction_min": 184.50982396802442,
+  "validation_prediction_median": 2034.513747834404,
+  "validation_prediction_max": 6862.378785698002,
+  "december_prediction_min": 817.1047763783821,
+  "december_prediction_mean": 830.9587186280663,
+  "december_prediction_max": 844.0760516786386,
+  "temporal_backtest": {
+    "split": "Train: 2025-01-01 through 2025-08-31; holdout: 2025-09-01 through 2025-10-31 (61 days)",
+    "train_rows": 38477,
+    "holdout_rows": 9523,
+    "mae": 116.23015314570958,
+    "rmse": 635.5162319764277,
+    "mape": 0.05094255876144584,
+    "r2": 0.8265739156890185,
+    "absolute_percentage_error_percentiles": {
+      "median": 2.3635233886704725,
+      "p75": 3.85597467171003,
+      "p90": 5.421989195280664,
+      "p95": 6.537692903442288
+    }
+  }
+}
